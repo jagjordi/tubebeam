@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "TubeBeam",
+  "version": "0.1.0",
+  "description": "Send YouTube videos to SmartTube on your Android TV over ADB, straight from the browser. Play now or add to the queue.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtNUkzIF4pmmylZNgdpF68wuF9sCRSBnPsdN0VzOIe8gKPvNeAhX2IOfkDMPfsn85r7acwjWKVmY7Q/S6tZhhj9SicOdf8iNZygjffU2jNjB8rIgsp0VuUry80CewGUQWfcDjfgelAhiiyRtlMk4qgJ3kY0Ok2AcXckZBXsr+rY1Tu44bEEpShQC5H6GRGWmayHdtML2zrSIjX09+rldHrLLCXxlRkyvGF4qDFy/zIof5qOCFoIwX6h+oy1oDrU/cu84dQiFYAQm51CktKc7ffxKa3n5qSlIIvQnKOTPUrv/l7deTiv0ir8WJWAuFRUtBgqFY6iFhDh2pLHV9j5xg0wIDAQAB",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["nativeMessaging", "storage", "contextMenus", "notifications", "activeTab"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Send to TV" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "commands": {
+    "send-current": {
+      "suggested_key": { "default": "Alt+Shift+Y" },
+      "description": "Send the video in the current tab to the TV"
+    }
+  }
+}

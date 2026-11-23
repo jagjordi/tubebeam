@@ -46,10 +46,15 @@ Tested with a Xiaomi Mi Box and a Philips Android TV. Any Android TV, TV box, Ch
 - [x] Reachability dots in the picker; TVs whose IP changed are found again by serial (mDNS first, subnet sweep as fallback), automatically on send or via "Find on network"
 - [x] "Queue on TV" share target: adds to SmartTube's playback queue (needs the SmartTube patch in `smarttube/`)
 - [x] "Send to TV" / "Queue on TV" in WizeStream's video long-press menu and Cast button (patch in `wizestream/`)
+- [x] Chrome extension: the same Send / Queue from the desktop browser, through a small native-messaging helper that drives `adb` (see `chrome/`)
 - [ ] Android 11+ **Wireless debugging** (TLS pairing with code, mDNS port discovery)
 - [ ] Direct Share shortcuts per TV, app icon
 
 Detected player packages, in order of preference: `com.liskovsoft.smarttubetv.beta`, `org.smarttube.stable`, `com.teamsmart.videomanager.tv`, `com.liskovsoft.smarttubetv`, and the official `com.google.android.youtube.tv` as a fallback.
+
+## Chrome extension
+
+[`chrome/`](chrome/README.md) is the browser-side twin: right-click a YouTube video (or press the toolbar button on a watch page) and it plays in SmartTube, with the same picker, queue and find-the-TV-again behaviour. Extensions can't open network sockets, so a stdlib-only Python helper registered via Chrome native messaging runs `adb` on the computer, using the computer's own ADB key. Install with `bash chrome/host/install.sh`, then load `chrome/` unpacked.
 
 ## Building
 

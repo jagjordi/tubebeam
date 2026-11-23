@@ -20,3 +20,7 @@
 brag-output*/
 smarttube/SmartTube/
 wizestream/WizeStream/
+
+# Private key matching chrome/manifest.json "key" (only needed to pack a .crx)
+chrome/key.pem
+__pycache__/

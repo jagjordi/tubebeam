@@ -1,0 +1,9 @@
+{
+  "name": "tubebeam-chrome",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension: send YouTube videos to SmartTube on Android TV over ADB",
+  "scripts": {
+    "test": "node --test youtube.test.js && python3 host/test_host.py"
+  }
+}

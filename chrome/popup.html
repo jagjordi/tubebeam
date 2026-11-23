@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TubeBeam</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { width: 340px; padding: 12px 14px 10px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  header img { width: 22px; height: 22px; border-radius: 5px; }
+  header h1 { font-size: 15px; flex: 1; }
+  header a { color: var(--muted); text-decoration: none; font-size: 17px; line-height: 1; }
+  #video { display: flex; gap: 10px; background: var(--card); border-radius: 10px; padding: 8px; margin-bottom: 10px; }
+  #thumb { width: 96px; height: 54px; object-fit: cover; border-radius: 6px; background: #000; flex: none; }
+  #title { font-weight: 600; font-size: 13px; line-height: 1.3; max-height: 2.6em; overflow: hidden; }
+  #sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  #novideo { background: var(--card); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  #novideo p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+  #pasteform { display: flex; gap: 6px; }
+  #pasteform input { flex: 1; min-width: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li.tv { padding: 8px 0; border-top: 1px solid var(--line); }
+  li.tv .main { display: flex; align-items: center; gap: 9px; }
+  li.tv .info { flex: 1; min-width: 0; }
+  li.tv .name { font-weight: 600; }
+  li.tv .addr { font-size: 12px; color: var(--muted); }
+  li.tv .row-status { margin: 6px 0 0 19px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  li.tv .row-status:empty { display: none; }
+  #empty { text-align: center; padding: 10px 0 6px; }
+  #empty p { margin: 0 0 8px; color: var(--muted); }
+  footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  footer label { display: flex; align-items: center; gap: 5px; }
+  #status { flex: 1; text-align: right; }
+  #status.err { color: var(--err); }
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon32.png" alt="">
+  <h1>Send to TV</h1>
+  <a id="options" href="#" title="Options">⚙</a>
+</header>
+
+<section id="video" hidden>
+  <img id="thumb" alt="">
+  <div class="meta"><div id="title"></div><div id="sub"></div></div>
+</section>
+<section id="novideo" hidden>
+  <p>This tab isn't a YouTube video. Paste a link instead:</p>
+  <form id="pasteform"><input id="paste" type="text" placeholder="https://youtu.be/…" autocomplete="off"><button class="small">Use</button></form>
+</section>
+
+<ul id="tvs"></ul>
+<section id="empty" hidden>
+  <p>No TVs yet.</p>
+  <button id="addtv" class="primary">Add a TV</button>
+</section>
+
+<footer>
+  <label id="rememberwrap" hidden><input type="checkbox" id="remember"> Remember my choice</label>
+  <span id="status"></span>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

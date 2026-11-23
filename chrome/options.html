@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TubeBeam options</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  header img { width: 44px; height: 44px; border-radius: 10px; }
+  header h1 { font-size: 22px; }
+  header p { margin: 2px 0 0; color: var(--muted); }
+  section { margin-bottom: 28px; }
+  h2 { font-size: 16px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 14px; margin: 14px 0 6px; }
+  .card { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .card .head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .card .name { font-weight: 650; font-size: 15px; }
+  .card .addr { color: var(--muted); }
+  .badge { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--btn); color: var(--muted); }
+  .badge.default { background: var(--accent); color: var(--accent-fg); }
+  .card .status { margin-top: 6px; min-height: 1.2em; }
+  .card .actions { margin-top: 8px; }
+  form.tv { display: grid; grid-template-columns: 1fr 1fr 110px; gap: 10px; align-items: end; }
+  form.tv label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  form.tv label.wide { grid-column: 1 / -1; }
+  form.tv .row { grid-column: 1 / -1; }
+  #connect-panel { margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--card); }
+  #connect-panel .big { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  #connect-fp { font: 13px ui-monospace, monospace; margin: 8px 0; }
+  #connect-result { margin-top: 12px; }
+  .settings label { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  ol, ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  @media (max-width: 560px) { form.tv { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon128.png" alt="">
+  <div>
+    <h1>TubeBeam</h1>
+    <p>Send YouTube videos from the browser to SmartTube on your Android TV, over ADB.</p>
+  </div>
+</header>
+
+<section id="helper">
+  <h2>Helper</h2>
+  <div class="row">
+    <span id="helper-status" class="status busy">Checking…</span>
+    <button id="helper-recheck" class="small">Check again</button>
+  </div>
+  <details id="helper-install">
+    <summary>Installing the helper</summary>
+    <p>Extensions can't open connections to the TV themselves, so a small Python script does the adb part.
+      In a terminal, from the extension's <code>chrome/</code> folder, run:</p>
+    <pre>bash host/install.sh</pre>
+    <p>It needs <code>python3</code> and <code>adb</code> (Android platform-tools) and registers the helper for Chrome, Chromium, Brave, Edge and Vivaldi.
+      Then reload the extension. If you loaded the extension from a copy without the <code>key</code> field in its manifest, pass this extension's ID:
+      <code id="ext-id"></code>.</p>
+  </details>
+</section>
+
+<section>
+  <h2>TVs</h2>
+  <div id="tv-list"></div>
+  <p id="no-tvs" class="muted" hidden>No TVs yet. Add one below.</p>
+</section>
+
+<section id="add">
+  <h2 id="form-title">Add a TV</h2>
+  <form class="tv" id="tvform" autocomplete="off">
+    <label>Name <input id="f-name" required placeholder="Living Room" maxlength="40"></label>
+    <label>IP address <input id="f-host" required placeholder="192.168.1.50"></label>
+    <label>Port <input id="f-port" type="number" value="5555" min="1" max="65535"></label>
+    <label class="wide" id="f-pkg-wrap" hidden>Player app
+      <select id="f-pkg"></select>
+    </label>
+    <div class="row">
+      <button type="submit" id="f-connect" class="primary">Connect</button>
+      <button type="button" id="f-save" hidden>Save without connecting</button>
+      <button type="button" id="f-cancel" hidden>Cancel</button>
+      <span class="muted" id="f-hint">Connect checks the TV, detects SmartTube and saves it.</span>
+    </div>
+  </form>
+  <div id="connect-panel" hidden>
+    <div class="big" id="connect-title">Connecting…</div>
+    <div id="connect-msg" class="status busy"></div>
+    <div id="connect-fp" hidden></div>
+    <div class="row"><button id="connect-cancel" class="small">Cancel</button></div>
+  </div>
+  <div id="connect-result" class="row" hidden></div>
+</section>
+
+<section class="settings">
+  <h2>Settings</h2>
+  <label><input type="checkbox" id="s-wake"> Wake the TV before sending</label>
+  <label><input type="checkbox" id="s-default"> With a default TV set, send straight to it (no picker)</label>
+  <label><input type="checkbox" id="s-relocate"> If a TV's IP stops answering, look for it on the network by serial and retry</label>
+  <p class="muted">Keyboard shortcut <kbd id="shortcut">unset</kbd> sends the current tab's video to the TV TubeBeam would pick on its own.
+    Change it at <code>chrome://extensions/shortcuts</code>.</p>
+</section>
+
+<section>
+  <h2>TV setup (once per TV)</h2>
+  <ol>
+    <li>Settings → Device Preferences → About → select <b>Build</b> seven times to enable Developer options.</li>
+    <li>Settings → Device Preferences → Developer options → enable <b>USB debugging</b> and, if present, <b>Network debugging</b> (wording varies by vendor).</li>
+    <li>Note the TV's IP address (Settings → Network). A DHCP reservation in your router is recommended, but not required: TubeBeam records the TV's serial and finds it again if its address changes.</li>
+    <li>Have <a href="https://github.com/yuliskov/SmartTube" target="_blank" rel="noopener">SmartTube</a> installed (the official YouTube app works as a fallback).</li>
+    <li>Add the TV above and press <b>Connect</b>. The TV shows <i>Allow USB debugging?</i> with this computer's key fingerprint; tick <i>Always allow from this computer</i> and press OK.</li>
+  </ol>
+  <h3>Good to know</h3>
+  <ul>
+    <li><b>Queue on TV</b> appends to SmartTube's playback queue. It needs a SmartTube build with the <code>add_to_queue</code> intent extra (see <code>smarttube/</code> in the TubeBeam repo); stock SmartTube just plays the video.</li>
+    <li>Right-click any link to a video, or a watch page, for <b>Send to TV</b> / <b>Queue on TV</b>. YouTube draws its own menu over the player, so right-click next to it or use shift+right-click.</li>
+    <li>Enabling network ADB means anyone on your LAN holding a trusted key can control the TV. Don't enable it on shared networks.</li>
+    <li>Some TVs turn network debugging off after a reboot or update; some Sony/TCL firmwares only show the trust prompt after one USB debugging session.</li>
+    <li>Android 11+ "Wireless debugging" (TLS pairing with a code) is not supported; use the classic port 5555 network debugging.</li>
+  </ul>
+</section>
+<script type="module" src="options.js"></script>
+</body>
+</html>
