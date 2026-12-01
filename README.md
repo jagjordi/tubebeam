@@ -24,7 +24,9 @@ The phone identifies itself with an RSA key. The first time you connect, the TV 
 
 ## Install
 
-Download the APK from the [latest release](https://github.com/jagjordi/tubebeam/releases/latest) on your phone and open it. Android 8.0 or newer.
+[<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/jagjordi/tubebeam)
+
+Tap the badge on your phone to add TubeBeam to [Obtainium](https://obtainium.imranr.dev/), which installs the latest release APK and keeps it updated. Or download the APK from the [latest release](https://github.com/jagjordi/tubebeam/releases/latest) and open it. Android 8.0 or newer.
 
 ## TV setup (once per TV)
 
